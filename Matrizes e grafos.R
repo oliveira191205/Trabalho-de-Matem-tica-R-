@@ -11,24 +11,24 @@ print(dados)
 ##
 
 
-# matriz de incidencia linhas = alunos, colunas = gêneros de jogos
+# matriz de incidencia linhas = familiares, colunas = gêneros de jogos
 # Usamos xtabs para somar pesos caso existam múltiplas entradas
 matriz_inc <- xtabs(weight ~ from + to, data = dados)
 matriz_inc <- unclass(matriz_inc)
 
-cat("\nMatriz de Incidência (alunos x gêneros):\n")
+cat("\nMatriz de Incidência (familiares x gêneros):\n")
 print(matriz_inc)
 
 
-# Matriz de similaridade entre alunos 
+# Matriz de similaridade entre familiares 
 # Similaridade = Gêneros em comum 
 s <- matriz_inc %*% t(matriz_inc)
 diag(s) <- 0 # zera diagonal 
-cat("\nMatriz de Similaridade (aluno x aluno):\n")
+cat("\nMatriz de Similaridade (familiares x familiares):\n")
 print(s)
 
 # Matriz de coocorrência entre gêneros 
-# Coocorrência = quantos alunos conectam esses dois gêneros
+# Coocorrência = quantos familiares conectam esses dois gêneros
 c <- t(matriz_inc) %*% matriz_inc
 cat("\nMatriz de Coocorrência (gênero x gênero):\n")
 print(c)
@@ -48,17 +48,17 @@ library(igraph)
 # A partir da matriz de incidência
 grafo_incidencia <- graph_from_incidence_matrix(matriz_inc)
 
-cat("\nGrafo de Incidência (Alunos X Gêneros):\n")
+cat("\nGrafo de Incidência (Familiares X Gêneros):\n")
 print(grafo_incidencia)
 
 plot(grafo_incidencia)
 
 
 ## Agora, faremos o grafo de Similaridade
-# A partir da matriz de Similaridade (Alunos X Alunos)
+# A partir da matriz de Similaridade (Familiares X Framiliares)
 grafo_similaridade <- graph_from_adjacency_matrix(s, mode = "undirected", weighted = TRUE, diag = FALSE)
 
-cat("\nGrafo de Similaridade (Alunos):\n")
+cat("\nGrafo de Similaridade (Familiares):\n")
 print(grafo_similaridade)
 plot(grafo_similaridade)
 
@@ -101,7 +101,7 @@ cat("\nMétricas para o Grafo de Similaridade:\n")
 grau_sim <- degree(grafo_similaridade)
 print(grau_sim)
 
-# Centralidade de intermediação (quantas vezes o aluno está no caminho mais curto entre outros)
+# Centralidade de intermediação (quantas vezes o familiares está no caminho mais curto entre outros)
 betweenness_sim <- betweenness(grafo_similaridade)
 print(betweenness_sim)
 
@@ -125,3 +125,4 @@ print(betweenness_co)
 # Densidade do grafo (quão conectado ele é)
 densidade_co <- edge_density(grafo_coocorrencia)
 cat("Densidade do Grafo de Coocorrência:", densidade_co, "\n")
+
